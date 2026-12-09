@@ -8,6 +8,7 @@ class EmergencyHeap{
     void heapifyDown(int);
 
     public:
+        EmergencyHeap();
         void insert(const Emergency&);
         Emergency peek() const;
         Emergency removeMax();
