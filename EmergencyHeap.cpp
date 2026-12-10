@@ -75,7 +75,7 @@ int EmergencyHeap::size() const{
 
 void EmergencyHeap::display() const{
     cout << "current calls:" << endl;
-    for(int i = 0; i < heap.size() - 1; i++){
+    for(int i = 0; i < heap.size(); i++){
         cout << "Call " << heap[i].callID << ": " << heap[i].description
         << "at " << heap[i].location << "     Priority " << heap[i].priority << endl;
     }
