@@ -19,7 +19,7 @@ class LinkedQueue{
         LinkedQueue(Node<T>* f, Node<T>* b, int c){
             frontPtr = nullptr;
             backPtr = nullptr;
-            count = c;
+            count =  0;
 
             Node<T>* current = f;
             while(current != nullptr){

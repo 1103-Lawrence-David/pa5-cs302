@@ -4,5 +4,5 @@ using namespace std;
 
 struct Route{
     vector<int> path;
-    int totalTime;
+    int totalTime = -1;
 };

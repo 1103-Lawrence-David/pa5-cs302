@@ -25,6 +25,7 @@ class cityGraph{
         bool pathExists(int,int) const;
 
         Route shortestPath(int, int) const;
+        void removeRoad(int, int);
 
 };
 #endif

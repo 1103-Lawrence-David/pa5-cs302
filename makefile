@@ -1,7 +1,7 @@
 execute: main.o cityGraph.o EmergencyHeap.o
 	g++ -o execute main.o cityGraph.o EmergencyHeap.o
 
-main.o: cityGraph.h main.cpp
+main.o: main.cpp helpers.h
 	g++ -c main.cpp
 
 cityGraph.o: Edge.h cityGraph.cpp cityGraph.h LinkedQueue.h LinkedStack.h node.h Route.h EmergencyHeap.h

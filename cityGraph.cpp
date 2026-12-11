@@ -110,7 +110,7 @@ vector<int>cityGraph::DFS(int start)const{
             visited[curr] = true;
             visitedOrder.push_back(curr);
             
-            for(int i = adjacencyList[curr].size() - 1; i>=0; i++){
+            for(int i = adjacencyList[curr].size() - 1; i>=0; i--){
                 int neighbor = adjacencyList[curr][i].destination;
                 if(!visited[neighbor]){
                     s.push(neighbor);
@@ -189,12 +189,44 @@ Route cityGraph::shortestPath(int start, int dest) const{
     }
 
     result.totalTime = dist[dest];
-    for(int curr = dest; curr != 1; curr = parent[curr]){
+    for(int curr = dest; curr != -1; curr = parent[curr]){
         result.path.push_back(curr);
     }
 
-    for(int i = 0, j =result.path.size(); i < j; i++, j--){
+    for(int i = 0, j = result.path.size() - 1; i < j; i++, j--){
         swap(result.path[i], result.path[j]);
     }
     return result;
+}
+
+void cityGraph::removeRoad(int from, int to){
+    int n = locations.size();
+    if(from < 0 || from >= n || to <0 || to >= n){
+        cout << "Error in remove road!" << endl;
+        return;
+    }
+
+    bool removed = false;
+
+    for(int i = 0; i < adjacencyList[from].size(); i++){
+        if(adjacencyList[from][i].destination == to){
+            adjacencyList[from].erase(adjacencyList[from].begin() + i);
+            removed = true;
+            break;
+        }
+    }
+
+    for(int i = 0; i < adjacencyList[to].size(); i++){
+        if(adjacencyList[to][i].destination == from){
+            adjacencyList[to].erase(adjacencyList[to].begin() + i);
+            break;
+        }
+    }
+
+    if(removed){
+        cout << "ROAD CLOASED: " << endl << locations[from] << " <-> " << locations[to] << endl;
+    }
+    else{
+        cout << "No direct road exists between " << locations[from] << "and " << locations[to] << "." << endl;
+    }
 }
